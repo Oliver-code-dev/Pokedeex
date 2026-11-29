@@ -1,1 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Registro — GuguDex</title>
+  <meta name="description" content="Crie sua conta na GuguDex para favoritar Pokémon e salvar suas comparações.">
+  <link rel="icon" href="assets/img/logo-gengar.png">
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/auth.css">
+</head>
+<body>
+  <main class="auth auth--registro">
+    <div class="auth__fundo" aria-hidden="true"></div>
+
+
+    <section class="auth__painel" aria-labelledby="titulo">
+      <h1 class="auth__titulo" id="titulo">Registro</h1>
+
+
+      <form id="form-registro" novalidate>
+        <p class="auth__erro-geral" id="erro-geral" role="alert"></p>
+
+
+        <div class="campo auth__campo auth__campo--usuario">
+          <img src="assets/img/icone-usuario.png" alt="">
+          <label class="sr-only" for="nome">Nome de usuário</label>
+          <input id="nome" type="text" name="nome" placeholder="Nome de usuário" autocomplete="username" required aria-describedby="erro-nome">
+          <span class="campo__erro" id="erro-nome"></span>
+        </div>
+
+
+        <div class="campo auth__campo auth__campo--email">
+          <img src="assets/img/icone-email.png" alt="">
+          <label class="sr-only" for="email">E-mail</label>
+          <input id="email" type="email" name="email" placeholder="E-mail" autocomplete="email" required aria-describedby="erro-email">
+          <span class="campo__erro" id="erro-email"></span>
+        </div>
+
+
+        <div class="campo auth__campo auth__campo--senha">
+          <img src="assets/img/icone-cadeado.png" alt="">
+          <label class="sr-only" for="senha">Senha</label>
+          <input id="senha" type="password" name="senha" placeholder="Senha" autocomplete="new-password" required aria-describedby="erro-senha">
+          <span class="campo__erro" id="erro-senha"></span>
+        </div>
+
+
+        <div class="campo auth__campo auth__campo--senha">
+          <img src="assets/img/icone-cadeado.png" alt="">
+          <label class="sr-only" for="confirmacao">Confirme sua senha</label>
+          <input id="confirmacao" type="password" name="confirmacao" placeholder="Confirme sua senha" autocomplete="new-password" required aria-describedby="erro-confirmacao">
+          <span class="campo__erro" id="erro-confirmacao"></span>
+        </div>
+
+
+        <div class="auth__termos">
+          <label class="auth__check auth__check--termos">
+            <input type="checkbox" name="termos" aria-describedby="erro-termos"><span>Eu li e concordo com os Termos de Uso e <br>a Política de Privacidade</span>
+          </label>
+          <span class="auth__erro-termos" id="erro-termos"></span>
+        </div>
+
+
+        <button class="auth__enviar" type="submit">Criar conta</button>
+      </form>
+
+
+      <p class="auth__subtitulo">Ou registre-se com:</p>
+      <div class="auth__sociais">
+        <button class="auth__social auth__social--facebook" type="button" data-rede="Facebook" aria-label="Registrar com Facebook"><img src="assets/img/social-facebook.png" alt=""></button>
+        <button class="auth__social auth__social--google" type="button" data-rede="Google" aria-label="Registrar com Google"><img src="assets/img/social-google.png" alt=""></button>
+        <button class="auth__social auth__social--discord" type="button" data-rede="Discord" aria-label="Registrar com Discord"><img src="assets/img/social-discord.png" alt=""></button>
+      </div>
+
+
+      <p class="auth__rodape auth__sombra">Já tem uma conta? <a href="login.html">Faça Login</a></p>
+    </section>
+  </main>
+  <script type="module" src="js/pages/registro.js"></script>
+</body>
+</html>
 
