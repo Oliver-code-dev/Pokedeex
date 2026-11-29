@@ -1,0 +1,18 @@
+.geracao { margin-bottom: var(--espaco-5); }
+.geracao__cabecalho {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding-inline: clamp(0rem, 2vw, 2.4rem);
+  margin-bottom: var(--espaco-3);
+}
+.geracao__titulo { font-size: clamp(1.4rem, 2.4vw, 2rem); font-weight: 400; }
+.geracao__alternar { background: none; border: 0; padding: 0; }
+
+@media (max-width: 560px) {
+  .geracao__cabecalho { padding-inline: 0; }
+}
+
+.estado-vazio .link-destaque { background: none; border: 0; padding: 0; margin-top: 0.5rem; }
+
+.centro { display: flex; justify-content: center; margin-top: var(--espaco-5); }
