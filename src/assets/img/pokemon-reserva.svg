@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 475 475" role="img" aria-label="Imagem indisponível">
+  <circle cx="237.5" cy="237.5" r="150" fill="none" stroke="#ffffff" stroke-opacity="0.35" stroke-width="14"/>
+  <line x1="87.5" y1="237.5" x2="387.5" y2="237.5" stroke="#ffffff" stroke-opacity="0.35" stroke-width="14"/>
+  <circle cx="237.5" cy="237.5" r="44" fill="#1a3d63" stroke="#ffffff" stroke-opacity="0.35" stroke-width="14"/>
+  <text x="237.5" y="255" text-anchor="middle" font-family="Arial, sans-serif" font-size="52" font-weight="700" fill="#ffffff" fill-opacity="0.6">?</text>
+</svg>
