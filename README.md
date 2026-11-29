@@ -1,6 +1,6 @@
 # Pokédex
 
-Projeto desenvolvido para a entrega do **PM2 (Projeto Multidisciplinar 2)**, dando continuidade ao desenvolvimento da Pokédex iniciado no PM1.
+Projeto desenvolvido para a entrega do **PM2 (Projeto Multidisciplinar 2)**, dando continuidade ao desenvolvimento da Pokédex iniciado no PM1 e evoluído nos PM3 e PM4.
 
 A proposta do projeto surgiu a partir de uma necessidade identificada no processo de consulta e organização de informações sobre Pokémon. O usuário precisava recorrer a diferentes fontes para pesquisar informações e utilizava um bloco de notas para registrar manualmente os Pokémon de seu interesse.
 
@@ -78,7 +78,7 @@ Utilizado para documentação e organização das informações relacionadas ao 
 
 ## 4. Integrantes
 
-| Integrante |
+| Integrantes |
 |---|
 | Gustavo Oliveira |
 | Karoline Garlet Goulart |
@@ -125,9 +125,10 @@ Os protótipos foram organizados em dois fluxos principais:
 
 ### Desenvolvimento
 
-- **HTML5** — estrutura das páginas;
-- **CSS3** — estilização e identidade visual;
-- **JavaScript** — estruturação e organização dos dados.
+- **HTML5** — estrutura semântica das páginas;
+- **CSS3** — estilização, identidade visual, responsividade, CSS global e animações;
+- **JavaScript** — manipulação do DOM sem frameworks, organizado em módulos (`import`/`export`);
+- **LocalStorage** — armazenamento de usuários, sessão, favoritos, comparações salvas e cache das consultas à API.
 
 ### Design e Prototipação
 
@@ -144,28 +145,26 @@ Os protótipos foram organizados em dois fluxos principais:
 
 ### Fonte de Dados
 
-- **PokéAPI** — referência para a estrutura e organização dos dados dos Pokémon.
+- **PokéAPI** — fonte dos dados dos Pokémon, consultada com `fetch` pelo método GET;
+- **JSONPlaceholder** — serviço público de testes usado para demonstrar os métodos POST, PUT e DELETE.
 
 ---
 
 ## 7. Estrutura de Dados
 
-Foi desenvolvida uma estrutura de dados estática em **JavaScript**, composta por um array contendo **3 objetos Pokémon**.
+No PM2, a estrutura de dados era um array estático em **JavaScript** com **3 objetos Pokémon**, elaborado a partir do formato dos objetos da PokéAPI.
 
-A estrutura foi elaborada com base no formato dos objetos retornados pela PokéAPI, utilizando propriedades e estruturas semelhantes às disponibilizadas pela API.
+Nas etapas seguintes, os dados passaram a vir direto da **PokéAPI**: lista de Pokémon, tipos, detalhes, espécie, cadeia de evolução e movimentos. As respostas ficam em cache no LocalStorage por 7 dias, e o dado antigo é reaproveitado se a rede falhar.
 
-Entre as informações utilizadas estão:
+Os arquivos principais dessa camada são:
 
-- Identificação do Pokémon;
-- Nome;
-- Altura;
-- Peso;
-- Tipos;
-- Sprite.
-
-A implementação está disponível em:
-
-[`src/js/pokemon.js`](src/js/pokemon.js)
+| Arquivo | Descrição |
+|---|---|
+| [`js/services/http.js`](src/js/services/http.js) | Único ponto com `fetch`: GET, POST, PUT e DELETE, com tempo limite e tratamento de erro |
+| [`js/services/pokeapi.js`](src/js/services/pokeapi.js) | Consultas à PokéAPI, com cache |
+| [`js/services/servico-teste.js`](src/js/services/servico-teste.js) | POST, PUT e DELETE de demonstração no JSONPlaceholder |
+| [`js/storage.js`](src/js/storage.js) | Único ponto de acesso ao LocalStorage |
+| [`js/dados-pt.js`](src/js/dados-pt.js) | Descrições e movimentos em português de alguns Pokémon |
 
 ---
 
@@ -179,26 +178,28 @@ Os arquivos utilizados no desenvolvimento estão organizados na pasta:
 
 ### Organização dos recursos
 
-- **[`images/pokemon/`](https://github.com/Oliver-code-dev/Pokedeex/tree/main/src/assets/images/pokemon)** — imagens e sprites dos Pokémon;
-- **[`images/backgrounds/`](https://github.com/Oliver-code-dev/Pokedeex/tree/main/src/assets/images/backgrounds)** — imagens utilizadas como fundos e cenários;
-- **[`images/icons/`](https://github.com/Oliver-code-dev/Pokedeex/tree/main/src/assets/images/icons)** — ícones utilizados nas interfaces;
-- **[`images/others/`](https://github.com/Oliver-code-dev/Pokedeex/tree/main/src/assets/images/others)** — outros recursos visuais utilizados no projeto.
+- **[`img/`](https://github.com/Oliver-code-dev/Pokedeex/tree/main/src/assets/img)** — ícones, logos, ícones de tipo, imagens dos destaques e demais recursos visuais;
+- **[`fundos/`](https://github.com/Oliver-code-dev/Pokedeex/tree/main/src/assets/fundos)** — imagens utilizadas como fundos e cenários.
 
 A organização dos recursos tem como objetivo facilitar a manutenção do projeto e manter os arquivos separados de acordo com sua finalidade.
 
 ---
 
-## 9. Página Desenvolvida
+## 9. Páginas Desenvolvidas
 
-Como parte da implementação do projeto, foi desenvolvida uma página utilizando **HTML5, CSS3 e JavaScript**, tendo como referência o protótipo de alta fidelidade desenvolvido no Figma.
+Foram desenvolvidas 7 páginas utilizando **HTML5, CSS3 e JavaScript**, tendo como referência os protótipos de alta fidelidade do Figma.
 
-Os arquivos responsáveis pela implementação são:
+| Página | Estrutura | Estilo | Lógica |
+|---|---|---|---|
+| Início | [`index.html`](src/index.html) | [`home.css`](src/css/home.css) | [`home.js`](src/js/pages/home.js) |
+| Pokédex | [`pokedex.html`](src/pokedex.html) | [`pokedex.css`](src/css/pokedex.css) | [`pokedex.js`](src/js/pages/pokedex.js) |
+| Detalhes do Pokémon | [`detalhes.html`](src/detalhes.html) | [`detalhes.css`](src/css/detalhes.css) | [`detalhes.js`](src/js/pages/detalhes.js) |
+| Comparador | [`comparador.html`](src/comparador.html) | [`comparador.css`](src/css/comparador.css) | [`comparador.js`](src/js/pages/comparador.js) |
+| Minha Coleção | [`colecao.html`](src/colecao.html) | [`colecao.css`](src/css/colecao.css) | [`colecao.js`](src/js/pages/colecao.js) |
+| Login | [`login.html`](src/login.html) | [`auth.css`](src/css/auth.css) | [`login.js`](src/js/pages/login.js) |
+| Registro | [`registro.html`](src/registro.html) | [`auth.css`](src/css/auth.css) | [`registro.js`](src/js/pages/registro.js) |
 
-| Arquivo | Descrição |
-|---|---|
-| [`index.html`](src/index.html) | Estrutura HTML da página |
-| [`style.css`](src/css/style.css) | Estilização e identidade visual |
-| [`pokemon.js`](src/js/pokemon.js) | Estrutura de dados dos Pokémon |
+Todas compartilham o [`global.css`](src/css/global.css) e o [`layout.js`](src/js/layout.js), que monta o cabeçalho e o rodapé.
 
 ---
 
@@ -206,9 +207,11 @@ Os arquivos responsáveis pela implementação são:
 
 O repositório foi organizado de forma a separar os documentos de prototipação dos arquivos utilizados no desenvolvimento da aplicação.
 
-```textPokedeex/
+```text
+Pokedeex/
 │
 ├── README.md
+├── .gitignore
 │
 ├── docs/
 │   ├── login.pdf
@@ -223,21 +226,54 @@ O repositório foi organizado de forma a separar os documentos de prototipação
 │
 └── src/
     ├── index.html
+    ├── pokedex.html
+    ├── detalhes.html
+    ├── comparador.html
+    ├── colecao.html
+    ├── login.html
+    ├── registro.html
     │
     ├── css/
-    │   └── style.css
+    │   ├── global.css
+    │   ├── home.css
+    │   ├── pokedex.css
+    │   ├── detalhes.css
+    │   ├── comparador.css
+    │   ├── colecao.css
+    │   ├── auth.css
+    │   └── ferramentas.css
     │
     ├── js/
-    │   └── pokemon.js
+    │   ├── config.js
+    │   ├── dom.js
+    │   ├── icons.js
+    │   ├── storage.js
+    │   ├── auth.js
+    │   ├── layout.js
+    │   ├── surgir.js
+    │   ├── dados-pt.js
+    │   ├── components/
+    │   │   ├── card.js
+    │   │   ├── tipo.js
+    │   │   ├── stats.js
+    │   │   ├── ferramentas.js
+    │   │   └── formulario.js
+    │   ├── pages/
+    │   │   ├── home.js
+    │   │   ├── pokedex.js
+    │   │   ├── detalhes.js
+    │   │   ├── comparador.js
+    │   │   ├── colecao.js
+    │   │   ├── login.js
+    │   │   └── registro.js
+    │   └── services/
+    │       ├── http.js
+    │       ├── pokeapi.js
+    │       └── servico-teste.js
     │
     └── assets/
-        ├── images/
-        │   ├── pokemon/
-        │   ├── backgrounds/
-        │   ├── icons/
-        │   └── others/
-        │
-        └── ...
+        ├── img/
+        └── fundos/
 ```
 
 ### Organização das pastas
@@ -248,7 +284,7 @@ Armazena os protótipos de alta fidelidade desenvolvidos no Figma.
 
 **`src/`**
 
-Contém os arquivos utilizados na implementação da aplicação.
+Contém os arquivos utilizados na implementação da aplicação: as páginas HTML e as pastas abaixo.
 
 **`src/css/`**
 
@@ -256,7 +292,11 @@ Contém os arquivos responsáveis pela estilização das páginas.
 
 **`src/js/`**
 
-Contém os arquivos JavaScript e as estruturas de dados utilizadas no projeto.
+Contém os arquivos JavaScript, divididos em `components/` (peças reutilizáveis), `pages/` (um script por página) e `services/` (comunicação com as APIs).
+
+**`src/assets/`**
+
+Contém as imagens do projeto, em `img/` e `fundos/`.
 
 ---
 
@@ -277,7 +317,7 @@ Durante o PM1 foram realizados o levantamento e a definição da solução, incl
 
 ### PM2
 
-No PM2, o projeto avança para a etapa de desenvolvimento e detalhamento visual, incluindo:
+No PM2, o projeto avançou para a etapa de desenvolvimento e detalhamento visual, incluindo:
 
 - Criação dos protótipos de alta fidelidade;
 - Definição da identidade visual;
@@ -285,6 +325,25 @@ No PM2, o projeto avança para a etapa de desenvolvimento e detalhamento visual,
 - Desenvolvimento da estilização utilizando CSS;
 - Criação da estrutura de dados em JavaScript;
 - Organização dos arquivos do projeto em um repositório GitHub.
+
+### PM3
+
+No PM3, a aplicação passou a funcionar com as 7 páginas, mantendo:
+
+- HTML semântico;
+- LocalStorage;
+- CSS responsivo e CSS global;
+- Manipulação do DOM com JavaScript, sem frameworks;
+- Animações.
+
+### PM4
+
+No PM4, a aplicação passou a se comunicar com serviços na web, incluindo:
+
+- Consulta dos dados à PokéAPI com GET;
+- POST, PUT e DELETE demonstrados no JSONPlaceholder;
+- Cache das respostas no LocalStorage;
+- Telas de carregamento, de erro com "Tentar novamente" e de falha parcial.
 
 ---
 
@@ -318,6 +377,6 @@ O Notion foi utilizado para documentação e organização das informações rel
 
 ## 13. Status do Projeto
 
-**Em desenvolvimento.**
+**Concluído.**
 
-O projeto está sendo desenvolvido de forma incremental, seguindo as etapas estabelecidas para o PM2 e dando continuidade à solução inicialmente definida no PM1.
+O site foi desenvolvido de forma incremental, seguindo as etapas estabelecidas nos projetos mensais (PM1 a PM4) e dando continuidade à solução inicialmente definida no PM1.
